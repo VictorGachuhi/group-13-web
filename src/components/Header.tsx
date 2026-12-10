@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Header.css";
 
 const navigationItems = [
@@ -102,6 +103,38 @@ function Header() {
               </a>
             ))}
           </nav>
+
+          <div className="newsroom-access-wrap">
+            <div className="container newsroom-access">
+              <span className="newsroom-access-label">
+                NEWSROOM ACCESS
+              </span>
+
+              <Link
+                to="/login"
+                className="access-link journalist-access"
+                onClick={closeMenu}
+              >
+                Journalist Login
+              </Link>
+
+              <Link
+                to="/login"
+                className="access-link admin-access"
+                onClick={closeMenu}
+              >
+                Administrator Login
+              </Link>
+
+              <Link
+                to="/register"
+                className="access-link register-access"
+                onClick={closeMenu}
+              >
+                Create an Account
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 
