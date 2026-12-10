@@ -1,37 +1,98 @@
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { newsArticles } from "../data/news";
+import {
+  getFeaturedArticles,
+  type ArticleRecord,
+} from "../services/articles";
+import type { NewsArticle } from "../types/news";
 import "./HeroSection.css";
 
-const featuredStories = [
-  {
-    category: "POLITICS",
-    title: "Kenya's Political Landscape: Key Developments to Watch",
-    summary:
-      "A closer look at the major political conversations and decisions shaping the country's future.",
-    image:
-      "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=85",
-    alt: "Government buildings and national flags",
-    author: "GROUP 13 NEWSROOM",
-    date: "December 8, 2026",
-  },
-  {
-    category: "BUSINESS",
-    title: "Understanding Kenya's Changing Business Landscape",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=85",
-    alt: "Modern city buildings",
-  },
-  {
-    category: "TECHNOLOGY",
-    title: "Technology and the Next Generation",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85",
-    alt: "Person working with digital technology",
-  },
-];
+interface HeroStory {
+  id: string | number;
+  slug?: string;
+  category: string;
+  title: string;
+  summary: string;
+  image: string;
+  alt: string;
+  author: string;
+  date: string;
+}
 
 function HeroSection() {
-  const mainStory = featuredStories[0];
-  const sideStories = featuredStories.slice(1);
+  const [featuredStories, setFeaturedStories] = useState<HeroStory[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadFeaturedStories() {
+      try {
+        const articles = await getFeaturedArticles();
+
+        if (!active) return;
+
+        const databaseStories: HeroStory[] = articles.map(
+          (article: ArticleRecord) => ({
+            id: article.id,
+            slug: article.slug,
+            category: article.category,
+            title: article.title,
+            summary: article.excerpt,
+            image: article.image,
+            alt: article.imageAlt,
+            author: article.author,
+            date: article.publishedAt,
+          })
+        );
+
+        setFeaturedStories(databaseStories);
+      } catch (error) {
+        console.error("Featured stories loading failed:", error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadFeaturedStories();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Existing sample stories remain available as a fallback.
+  const fallbackStories: HeroStory[] = ["POLITICS", "BUSINESS", "TECHNOLOGY"]
+    .map((category) =>
+      newsArticles.find((article: NewsArticle) => article.category === category)
+    )
+    .filter((article): article is NewsArticle => Boolean(article))
+    .map((article) => ({
+      id: article.id,
+      category: article.category,
+      title: article.title,
+      summary: article.excerpt,
+      image: article.image,
+      alt: article.imageAlt,
+      author: article.author,
+      date: article.publishedAt,
+    }));
+
+  // Use database stories first, then fill any empty spaces with samples.
+  const stories = [
+    ...featuredStories,
+    ...fallbackStories.filter(
+      (sample) =>
+        !featuredStories.some(
+          (featured) => featured.title === sample.title
+        )
+    ),
+  ].slice(0, 3);
+
+  const mainStory = stories[0];
+  const sideStories = stories.slice(1);
 
   return (
     <section className="hero-section container">
@@ -43,72 +104,88 @@ function HeroSection() {
         <span className="section-heading-line" />
       </div>
 
-      <div className="hero-grid">
-        <article className="hero-main-story">
-          <a href="/article/political-landscape" className="hero-image-link">
-            <img
-              src={mainStory.image}
-              alt={mainStory.alt}
-              className="hero-main-image"
-            />
-          </a>
+      {loading && stories.length === 0 ? (
+        <p>Loading top stories...</p>
+      ) : mainStory ? (
+        <div className="hero-grid">
+          <article className="hero-main-story">
+            <Link
+              to={`/article/${mainStory.slug ?? mainStory.id}`}
+              className="hero-image-link"
+            >
+              <img
+                src={mainStory.image}
+                alt={mainStory.alt}
+                className="hero-main-image"
+              />
+            </Link>
 
-          <div className="hero-main-content">
-            <span className="story-category">{mainStory.category}</span>
+            <div className="hero-main-content">
+              <span className="story-category">
+                {mainStory.category}
+              </span>
 
-            <h1>
-              <a href="/article/political-landscape">
-                {mainStory.title}
-              </a>
-            </h1>
+              <h1>
+                <Link to={`/article/${mainStory.slug ?? mainStory.id}`}>
+                  {mainStory.title}
+                </Link>
+              </h1>
 
-            <p className="hero-summary">{mainStory.summary}</p>
+              <p className="hero-summary">{mainStory.summary}</p>
 
-            <div className="story-meta">
-              <span>{mainStory.author}</span>
-              <span>{mainStory.date}</span>
-            </div>
-
-            <a href="/article/political-landscape" className="read-story-link">
-              Read Full Story <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </article>
-
-        <div className="hero-side-stories">
-          {sideStories.map((story, index) => (
-            <article className="hero-side-story" key={story.category}>
-              <a
-                href={index === 0 ? "/article/business-environment" : "/article/technology"}
-                className="hero-side-image-link"
-              >
-                <img
-                  src={story.image}
-                  alt={story.alt}
-                  className="hero-side-image"
-                />
-              </a>
-
-              <div className="hero-side-content">
-                <span className="story-category">{story.category}</span>
-                <h3>
-                  <a
-                    href={index === 0 ? "/article/business-environment" : "/article/technology"}
-                  >
-                    {story.title}
-                  </a>
-                </h3>
-                <a
-                  href={index === 0 ? "/article/business-environment" : "/article/technology"}
-                  className="side-read-link"
-                >
-                  Read story →
-                </a>
+              <div className="story-meta">
+                <span>{mainStory.author}</span>
+                <span>{mainStory.date}</span>
               </div>
-            </article>
-          ))}
+
+              <Link
+                to={`/article/${mainStory.slug ?? mainStory.id}`}
+                className="read-story-link"
+              >
+                Read Full Story <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+
+          <div className="hero-side-stories">
+            {sideStories.map((story) => (
+              <article className="hero-side-story" key={story.id}>
+                <Link
+                  to={`/article/${story.slug ?? story.id}`}
+                  className="hero-side-image-link"
+                >
+                  <img
+                    src={story.image}
+                    alt={story.alt}
+                    className="hero-side-image"
+                  />
+                </Link>
+
+                <div className="hero-side-content">
+                  <span className="story-category">
+                    {story.category}
+                  </span>
+
+                  <h3>
+                    <Link to={`/article/${story.slug ?? story.id}`}>
+                      {story.title}
+                    </Link>
+                  </h3>
+
+                  <Link
+                    to={`/article/${story.slug ?? story.id}`}
+                    className="side-read-link"
+                  >
+                    Read story →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <p>No featured stories are available yet.</p>
+      )}
     </section>
   );
 }

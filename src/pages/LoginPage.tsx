@@ -1,18 +1,23 @@
 
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+
 import { supabase } from "../lib/supabase";
 import "./LoginPage.css";
 
 function LoginPage() {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
 
   const emailConfirmed = searchParams.get("confirmed") === "1";
 
@@ -22,7 +27,6 @@ function LoginPage() {
     event.preventDefault();
 
     setErrorMessage("");
-    setSuccessMessage("");
     setLoading(true);
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -38,10 +42,7 @@ function LoginPage() {
     }
 
     if (data.session) {
-      setSuccessMessage(
-        "You have signed in successfully. Your account is now connected."
-      );
-      setPassword("");
+      navigate("/dashboard", { replace: true });
     }
   }
 
@@ -66,6 +67,7 @@ function LoginPage() {
 
         <form onSubmit={handleLogin} className="auth-form">
           <label htmlFor="loginEmail">Email address</label>
+
           <input
             id="loginEmail"
             type="email"
@@ -77,6 +79,7 @@ function LoginPage() {
           />
 
           <label htmlFor="loginPassword">Password</label>
+
           <input
             id="loginPassword"
             type="password"
@@ -90,12 +93,6 @@ function LoginPage() {
           {errorMessage && (
             <p className="auth-message auth-error">
               {errorMessage}
-            </p>
-          )}
-
-          {successMessage && (
-            <p className="auth-message auth-success">
-              {successMessage}
             </p>
           )}
 

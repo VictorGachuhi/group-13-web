@@ -1,6 +1,9 @@
 
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { newsArticles } from "../data/news";
+import { getPublishedArticles } from "../services/articles";
+import type { NewsArticle } from "../types/news";
 import NewsCard from "../components/NewsCard";
 import "./SearchPage.css";
 
@@ -8,41 +11,94 @@ function SearchPage() {
   const [searchParams] = useSearchParams();
   const searchTerm = searchParams.get("q")?.trim() || "";
 
-  const results = newsArticles.filter((article) => {
-    const searchableText = [
-      article.title,
-      article.category,
-      article.excerpt,
-      article.author,
-      ...article.content,
-    ]
-      .join(" ")
-      .toLowerCase();
+  const [articles, setArticles] = useState<NewsArticle[]>(newsArticles);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    return searchableText.includes(searchTerm.toLowerCase());
-  });
+  useEffect(() => {
+    let active = true;
+
+    async function loadArticles() {
+      try {
+        setError("");
+
+        const publishedArticles = await getPublishedArticles();
+
+        if (active && publishedArticles.length > 0) {
+          setArticles(publishedArticles);
+        } else if (active) {
+          setArticles(newsArticles);
+        }
+      } catch (err) {
+        console.error("Search articles loading failed:", err);
+
+        if (active) {
+          setArticles(newsArticles);
+          setError(
+            "Live stories could not be loaded. Showing available sample stories instead."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadArticles();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const results = useMemo(() => {
+    if (!searchTerm) return [];
+
+    const normalizedTerm = searchTerm.toLowerCase();
+
+    return articles.filter((article) => {
+      const searchableText = [
+        article.title,
+        article.category,
+        article.excerpt,
+        article.author,
+        ...article.content,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return searchableText.includes(normalizedTerm);
+    });
+  }, [articles, searchTerm]);
 
   return (
     <main className="search-page container">
       <div className="search-page-heading">
         <Link to="/" className="search-home-link">
-          ← Back to Homepage
+          ← Back to Home
         </Link>
-
-        <span className="section-kicker">GROUP 13 WEB</span>
 
         <h1>Search Results</h1>
 
         {searchTerm ? (
           <p>
-            Results for: <strong>"{searchTerm}"</strong>
+            Showing results for: <strong>"{searchTerm}"</strong>
           </p>
         ) : (
           <p>Enter a keyword in the search box to find a story.</p>
         )}
       </div>
 
-      {searchTerm && results.length > 0 ? (
+      {error && (
+        <p role="status" className="search-error">
+          {error}
+        </p>
+      )}
+
+      {loading && searchTerm ? (
+        <p>Searching published stories...</p>
+      ) : searchTerm && results.length > 0 ? (
         <>
           <p className="search-results-count">
             {results.length} {results.length === 1 ? "story" : "stories"} found
@@ -54,7 +110,7 @@ function SearchPage() {
             ))}
           </div>
         </>
-      ) : searchTerm ? (
+      ) : searchTerm && !loading ? (
         <div className="search-empty-state">
           <h2>No stories found</h2>
           <p>

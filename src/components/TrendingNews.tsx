@@ -1,9 +1,37 @@
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { newsArticles } from "../data/news";
+import { getPublishedArticles } from "../services/articles";
+import type { NewsArticle } from "../types/news";
 import "./TrendingNews.css";
 
 function TrendingNews() {
-  const trendingArticles = newsArticles.slice(0, 5);
+  const [trendingArticles, setTrendingArticles] = useState<NewsArticle[]>(
+    newsArticles.slice(0, 5)
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadTrendingArticles() {
+      try {
+        const publishedArticles = await getPublishedArticles();
+
+        if (active && publishedArticles.length > 0) {
+          setTrendingArticles(publishedArticles.slice(0, 5));
+        }
+      } catch (error) {
+        console.error("Trending articles loading failed:", error);
+      }
+    }
+
+    loadTrendingArticles();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="trending-section container">
@@ -14,8 +42,8 @@ function TrendingNews() {
 
       <div className="trending-list">
         {trendingArticles.map((article, index) => (
-          <a
-            href={`/article/${article.id}`}
+          <Link
+            to={`/article/${article.id}`}
             className="trending-item"
             key={article.id}
           >
@@ -23,10 +51,8 @@ function TrendingNews() {
               {String(index + 1).padStart(2, "0")}
             </span>
 
-            <span className="trending-title">
-              {article.title}
-            </span>
-          </a>
+            <span className="trending-title">{article.title}</span>
+          </Link>
         ))}
       </div>
     </section>

@@ -1,21 +1,24 @@
 
-import { newsArticles } from "../data/news";
+import type { NewsArticle } from "../types/news";
 import NewsCard from "./NewsCard";
 import "./CategorySection.css";
 
 interface CategorySectionProps {
+  articles: NewsArticle[];
   category: string;
   title: string;
   description: string;
 }
 
 function CategorySection({
+  articles,
   category,
   title,
   description,
 }: CategorySectionProps) {
-  const categoryArticles = newsArticles.filter(
-    (article) => article.category === category.toUpperCase()
+  const categoryArticles = articles.filter(
+    (article) =>
+      article.category.trim().toUpperCase() === category.trim().toUpperCase()
   );
 
   if (categoryArticles.length === 0) {

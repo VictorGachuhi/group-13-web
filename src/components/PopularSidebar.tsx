@@ -1,12 +1,40 @@
-import { useState, type FormEvent } from "react";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { newsArticles } from "../data/news";
+import { getPublishedArticles } from "../services/articles";
+import type { NewsArticle } from "../types/news";
 import "./PopularSidebar.css";
 
 function PopularSidebar() {
-  const popularArticles = newsArticles.slice(0, 4);
+  const [popularArticles, setPopularArticles] = useState<NewsArticle[]>(
+    newsArticles.slice(0, 4)
+  );
 
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadPopularArticles() {
+      try {
+        const publishedArticles = await getPublishedArticles();
+
+        if (active && publishedArticles.length > 0) {
+          setPopularArticles(publishedArticles.slice(0, 4));
+        }
+      } catch (error) {
+        console.error("Popular articles loading failed:", error);
+      }
+    }
+
+    loadPopularArticles();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,9 +65,9 @@ function PopularSidebar() {
                 </span>
 
                 <h3>
-                  <a href={`/article/${article.id}`}>
+                  <Link to={`/article/${article.id}`}>
                     {article.title}
-                  </a>
+                  </Link>
                 </h3>
 
                 <span className="popular-date">
@@ -84,9 +112,7 @@ function PopularSidebar() {
           </form>
         )}
 
-        <span className="newsletter-note">
-
-        </span>
+        <span className="newsletter-note"></span>
       </section>
     </aside>
   );

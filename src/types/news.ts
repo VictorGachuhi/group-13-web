@@ -1,6 +1,6 @@
 
 export interface NewsArticle {
-  id: number;
+  id: string | number;
   category: string;
   title: string;
   excerpt: string;

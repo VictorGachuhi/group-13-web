@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import type { NewsArticle } from "../types/news";
 import "./NewsCard.css";
 
@@ -7,10 +8,12 @@ interface NewsCardProps {
 }
 
 function NewsCard({ article }: NewsCardProps) {
+  const articleUrl = `/article/${article.id}`;
+
   return (
     <article className="news-card">
-      <a
-        href={`/article/${article.id}`}
+      <Link
+        to={articleUrl}
         className="news-card-image-link"
         aria-label={`Read ${article.title}`}
       >
@@ -20,7 +23,7 @@ function NewsCard({ article }: NewsCardProps) {
           className="news-card-image"
           loading="lazy"
         />
-      </a>
+      </Link>
 
       <div className="news-card-content">
         <span className="news-card-category">
@@ -28,9 +31,9 @@ function NewsCard({ article }: NewsCardProps) {
         </span>
 
         <h3>
-          <a href={`/article/${article.id}`}>
+          <Link to={articleUrl}>
             {article.title}
-          </a>
+          </Link>
         </h3>
 
         <p className="news-card-excerpt">
@@ -42,12 +45,12 @@ function NewsCard({ article }: NewsCardProps) {
           <span>{article.publishedAt}</span>
         </div>
 
-        <a
-          href={`/article/${article.id}`}
+        <Link
+          to={articleUrl}
           className="news-card-read-more"
         >
           Read More <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </article>
   );
