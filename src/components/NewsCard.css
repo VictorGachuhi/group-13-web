@@ -1,0 +1,120 @@
+
+/* =========================================
+   GROUP 13 WEB — REUSABLE NEWS CARD
+========================================= */
+
+.news-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+/* IMAGE */
+
+.news-card-image-link {
+  display: block;
+  overflow: hidden;
+  background: var(--color-light-blue);
+}
+
+.news-card-image {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.news-card:hover .news-card-image {
+  transform: scale(1.04);
+}
+
+/* CONTENT */
+
+.news-card-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.news-card-category {
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.news-card-content h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.news-card-content h3 a:hover {
+  color: var(--color-primary);
+}
+
+/* DESCRIPTION */
+
+.news-card-excerpt {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* AUTHOR AND DATE */
+
+.news-card-meta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+  margin-top: auto;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+/* READ MORE */
+
+.news-card-read-more {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 14px;
+}
+
+.news-card-read-more:hover {
+  color: var(--color-primary-dark);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .news-card-image {
+    height: 190px;
+  }
+
+  .news-card-content {
+    padding: 15px;
+  }
+
+  .news-card-content h3 {
+    font-size: 16px;
+  }
+}

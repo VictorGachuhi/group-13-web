@@ -1,0 +1,72 @@
+
+.auth-callback-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: #f5f7fa;
+}
+
+.auth-callback-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
+}
+
+.auth-callback-card .auth-brand {
+  margin-bottom: 24px;
+}
+
+.auth-callback-card h1 {
+  margin: 0 0 16px;
+  color: #172033;
+  font-size: 26px;
+}
+
+.callback-message,
+.callback-error {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.callback-message {
+  color: #176534;
+}
+
+.callback-error {
+  padding: 12px;
+  color: #a32121;
+  background: #fff0f0;
+  border-radius: 8px;
+}
+
+.callback-link {
+  display: block;
+  margin-top: 24px;
+  padding: 13px;
+  color: #ffffff;
+  background: #0756b5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.callback-link:hover {
+  background: #064795;
+}
+
+.callback-home-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #6b7280;
+  font-size: 13px;
+  text-decoration: none;
+}

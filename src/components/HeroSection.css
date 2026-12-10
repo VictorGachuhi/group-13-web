@@ -1,0 +1,261 @@
+
+/* =========================================
+   GROUP 13 WEB — HOMEPAGE HERO
+========================================= */
+
+.hero-section {
+  padding-top: 34px;
+  padding-bottom: 45px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.section-kicker {
+  display: block;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+}
+
+.section-heading-line {
+  height: 1px;
+  flex: 1;
+  background: var(--color-border);
+  margin-top: 12px;
+}
+
+/* HERO GRID */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 24px;
+}
+
+/* MAIN STORY */
+
+.hero-main-story {
+  background: var(--color-white);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-image-link {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-main-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hero-main-story:hover .hero-main-image,
+.hero-side-story:hover .hero-side-image {
+  transform: scale(1.035);
+}
+
+.hero-main-content {
+  padding: 22px 24px 24px;
+}
+
+.story-category {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.hero-main-content h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin-bottom: 12px;
+}
+
+.hero-main-content h1 a:hover,
+.hero-side-content h3 a:hover {
+  color: var(--color-primary);
+}
+
+.hero-summary {
+  color: var(--color-muted);
+  font-size: 14px;
+  max-width: 650px;
+  margin-bottom: 18px;
+}
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--color-muted);
+  font-size: 11px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 13px;
+}
+
+.read-story-link,
+.side-read-link {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 17px;
+}
+
+.read-story-link:hover,
+.side-read-link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* SECONDARY STORIES */
+
+.hero-side-stories {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+.hero-side-story {
+  background: var(--color-white);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  min-height: 190px;
+}
+
+.hero-side-image-link {
+  display: block;
+  overflow: hidden;
+  min-height: 190px;
+}
+
+.hero-side-image {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hero-side-content {
+  padding: 17px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero-side-content .story-category {
+  margin-bottom: 8px;
+}
+
+.hero-side-content h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.hero-side-content .side-read-link {
+  margin-top: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-main-image {
+    height: 360px;
+  }
+
+  .hero-side-stories {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hero-side-story {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side-image-link,
+  .hero-side-image {
+    height: 180px;
+    min-height: 180px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding-top: 25px;
+    padding-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .hero-main-image {
+    height: 230px;
+  }
+
+  .hero-main-content {
+    padding: 18px;
+  }
+
+  .hero-main-content h1 {
+    font-size: 23px;
+  }
+
+  .hero-summary {
+    font-size: 13px;
+  }
+
+  .hero-side-stories {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side-story {
+    grid-template-columns: 38% 1fr;
+    min-height: 150px;
+  }
+
+  .hero-side-image-link,
+  .hero-side-image {
+    height: 100%;
+    min-height: 150px;
+  }
+
+  .hero-side-content {
+    padding: 13px;
+  }
+
+  .hero-side-content h3 {
+    font-size: 15px;
+  }
+}

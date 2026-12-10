@@ -1,0 +1,143 @@
+
+/* =========================================
+   GROUP 13 WEB — GLOBAL DESIGN SYSTEM
+   ========================================= */
+
+/* 1. BRAND COLOURS AND DESIGN TOKENS */
+
+:root {
+  /* Primary brand colours */
+  --color-primary: #0756B5;
+  --color-primary-dark: #06458F;
+  --color-secondary: #0D78D5;
+  --color-light-blue: #EAF3FF;
+
+  /* Neutral colours */
+  --color-white: #FFFFFF;
+  --color-black: #111827;
+  --color-heading: #172033;
+  --color-text: #374151;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-background: #F5F7FA;
+
+  /* Typography */
+  --font-primary: Arial, Helvetica, sans-serif;
+
+  /* Layout */
+  --container-width: 1240px;
+  --header-height: 76px;
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+
+  /* Effects */
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.08);
+
+  --radius-small: 4px;
+  --radius-medium: 8px;
+}
+
+/* 2. UNIVERSAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. HTML AND BODY */
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+/* 5. LINKS */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* 6. IMAGES */
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 7. BUTTONS */
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* 8. INPUTS */
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 9. CONTAINER */
+
+.container {
+  width: min(100% - 40px, var(--container-width));
+  margin-inline: auto;
+}
+
+/* 10. TEXT SELECTION */
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 11. RESPONSIVE FOUNDATION */
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .container {
+    width: min(100% - 28px, var(--container-width));
+  }
+}

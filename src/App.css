@@ -1,0 +1,58 @@
+
+/* =====================================
+   GROUP 13 WEB — APP LAYOUT
+   ===================================== */
+
+.homepage-placeholder {
+  min-height: 420px;
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.homepage-placeholder h1 {
+  color: var(--color-heading);
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 14px;
+}
+
+.homepage-placeholder p {
+  color: var(--color-muted);
+  font-size: 16px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.news-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.news-main-column {
+  min-width: 0;
+}
+
+/* Allow Latest News to fit inside the main column */
+.news-main-column .latest-news-section {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* Two cards per row in the narrower main column */
+.news-main-column .latest-news-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 950px) {
+  .news-content-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .news-main-column .latest-news-grid {
+    grid-template-columns: 1fr;
+  }
+}
