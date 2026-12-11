@@ -1,30 +1,22 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 
 const navigationItems = [
-  "Home",
-  "News",
-  "Politics",
-  "Business",
-  "Entertainment",
-  "Sports",
-  "Technology",
-  "Lifestyle",
-  "Opinion",
+  { name: "Home", path: "/" },
+  { name: "News", path: "/category/news" },
+  { name: "Politics", path: "/category/politics" },
+  { name: "Business", path: "/category/business" },
+  { name: "Entertainment", path: "/category/entertainment" },
+  { name: "Sports", path: "/category/sports" },
+  { name: "Technology", path: "/category/technology" },
+  { name: "Lifestyle", path: "/category/lifestyle" },
+  { name: "Opinion", path: "/category/opinion" },
 ];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const getNavigationLink = (item: string) => {
-    if (item === "Home") {
-      return "/#home";
-    }
-
-    return `/#${item.toLowerCase()}`;
-  };
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -32,10 +24,10 @@ function Header() {
 
   return (
     <>
-      <header className="site-header" id="home">
+      <header className="site-header">
         <div className="container header-main">
-          <a
-            href="/#home"
+          <Link
+            to="/"
             className="brand"
             aria-label="GROUP 13 WEB homepage"
             onClick={closeMenu}
@@ -43,8 +35,9 @@ function Header() {
             <span className="brand-name">
               GROUP <span>13</span>
             </span>
+
             <span className="brand-subtitle">WEB · KENYA</span>
-          </a>
+          </Link>
 
           <div className="header-tagline">
             Your Voice. Your Stories. Your Kenya.
@@ -93,14 +86,17 @@ function Header() {
             aria-label="Main navigation"
           >
             {navigationItems.map((item) => (
-              <a
-                href={getNavigationLink(item)}
-                key={item}
-                className={item === "Home" ? "active" : ""}
+              <NavLink
+                to={item.path}
+                key={item.name}
+                end={item.name === "Home"}
+                className={({ isActive }) =>
+                  isActive ? "active" : ""
+                }
                 onClick={closeMenu}
               >
-                {item}
-              </a>
+                {item.name}
+              </NavLink>
             ))}
           </nav>
 
